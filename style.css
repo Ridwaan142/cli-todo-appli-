@@ -46,6 +46,9 @@ p.lead {
   display: flex;
   gap: 8px;
 }
+.priority-High { border-left: 4px solid #ef4444; }
+.priority-Medium { border-left: 4px solid #f59e0b; }
+.priority-Low { border-left: 4px solid #10b981; }
 input[type="text"] {
   flex: 1;
   padding: 10px 12px;
