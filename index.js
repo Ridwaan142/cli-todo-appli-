@@ -24,6 +24,38 @@ function sortTasks(tasks, sortBy) {
       return sorted;
   }
 }
+//recurring task
+
+let task =[
+  {
+  id: 1,
+  description: "Pay rent",
+  deadline: "2026-05-01",
+  category: "Finance",
+  priority: "High",
+  done: false,
+  recurring: "monthly" // null | 'daily' | 'weekly' | 'monthly'
+}
+]
+
+function completeTask(taskId) {
+  const task = tasks.find(t => t.id === taskId);
+  task.done = true;
+
+  if (task.recurring) {
+    const nextTask = {...task, id: Date.now(), done: false };
+    const currentDate = new Date(task.deadline);
+
+    if (task.recurring === 'daily') currentDate.setDate(currentDate.getDate() + 1);
+    if (task.recurring === 'weekly') currentDate.setDate(currentDate.getDate() + 7);
+    if (task.recurring === 'monthly') currentDate.setMonth(currentDate.getMonth() + 1);
+
+    nextTask.deadline = currentDate.toISOString().split('T')[0];
+    tasks.push(nextTask);
+  }
+  saveTasks();
+  renderTasks();
+}
 
 // Listen to search input
 document.getElementById('searchInput').addEventListener('input', (e) => {
