@@ -5,6 +5,25 @@ function searchTasks(keyword) {
     task.description.toLowerCase().includes(lowerKeyword)
   );
 }
+//sort
+function sortTasks(tasks, sortBy) {
+  const sorted = [...tasks]; // don't mutate original
+  switch(sortBy) {
+    case 'deadline':
+      return sorted.sort((a,b) => new Date(a.deadline) - new Date(b.deadline));
+    case 'category':
+      return sorted.sort((a,b) => a.category.localeCompare(b.category));
+    case 'status-done-first':
+      return sorted.sort((a,b) => b.done - a.done);
+    case 'status-undone-first':
+      return sorted.sort((a,b) => a.done - b.done);
+    case 'priority':
+      const priorityOrder = { High: 3, Medium: 2, Low: 1 };
+      return sorted.sort((a,b) => priorityOrder[b.priority] - priorityOrder[a.priority]);
+    default:
+      return sorted;
+  }
+}
 
 // Listen to search input
 document.getElementById('searchInput').addEventListener('input', (e) => {

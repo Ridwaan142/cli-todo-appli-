@@ -1,37 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Todo List -- Add / Delete</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <!-- search placeholder -->
     <input type="text" id="searchInput" placeholder="Search tasks..." />
+    <select id="sortSelect">
+      <option value="">Sort by...</option>
+      <option value="deadline">Deadline</option>
+      <option value="category">Category</option>
+      <option value="status-done-first">Done First</option>
+      <option value="priority">Priority</option>
+    </select>
     <div class="container">
-        <div class="card">
-            <h1>Todo List</h1>
-            <p class="lead">Add and Delete tasks. Items are saved to your browser (local storage).</p>
+      <div class="card">
+        <h1>Todo List</h1>
+        <p class="lead">
+          Add and Delete tasks. Items are saved to your browser (local storage).
+        </p>
 
-            <div class="input-row">
-                <input id="todo-input" type="text" placeholder="What are you interested in doing today?" aria-label="New-todo">
-                <button id="add-btn">Add</button>
-            </div>
-            <ul id="todo-list" aria-live="polite" aria-label="Todo Items"></ul>
-            <div class="footer">
-                <div id="count">0 items</div>
-                <div>
-                    <button id="clear-all">clear all</button>
-                </div>
-            </div>
+        <div class="input-row">
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="What are you interested in doing today?"
+            aria-label="New-todo"
+          />
+          <button id="add-btn">Add</button>
         </div>
+        <ul id="todo-list" aria-live="polite" aria-label="Todo Items"></ul>
+        <div class="footer">
+          <div id="count">0 items</div>
+          <div>
+            <button id="clear-all">clear all</button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <script src="index.js">
-
-        
-    </script>
-    
-</body>
+    <script src="index.js"></script>
+  </body>
 </html>
