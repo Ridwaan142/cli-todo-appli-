@@ -1,11 +1,11 @@
-//search code
+//1. search code
 function searchTasks(keyword) {
   const lowerKeyword = keyword.toLowerCase();
   return tasks.filter(task =>
     task.description.toLowerCase().includes(lowerKeyword)
   );
 }
-//sort
+//2. sort
 function sortTasks(tasks, sortBy) {
   const sorted = [...tasks]; // don't mutate original
   switch(sortBy) {
@@ -24,7 +24,7 @@ function sortTasks(tasks, sortBy) {
       return sorted;
   }
 }
-//recurring task
+//3. recurring task
 
 let task =[
   {
@@ -56,6 +56,22 @@ function completeTask(taskId) {
   saveTasks();
   renderTasks();
 }
+
+//5. Overdue Task Warning
+function checkOverdueTasks() {
+  const today = new Date().toISOString().split('T')[0];
+  tasks.forEach(task => {
+    task.isOverdue =!task.done && task.deadline < today;
+  });
+}
+
+// Call it right after loading tasks
+function init() {
+  loadTasks();
+  checkOverdueTasks();
+  renderTasks();
+}
+init();
 
 // Listen to search input
 document.getElementById('searchInput').addEventListener('input', (e) => {

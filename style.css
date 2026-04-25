@@ -49,6 +49,16 @@ p.lead {
 .priority-High { border-left: 4px solid #ef4444; }
 .priority-Medium { border-left: 4px solid #f59e0b; }
 .priority-Low { border-left: 4px solid #10b981; }
+/* Task overdue */
+.task.overdue {
+  background: #fef2f2;
+  color: #991b1b;
+}
+.task.overdue::after {
+  content: " Overdue";
+  font-weight: bold;
+  font-size: 0.8em;
+}
 input[type="text"] {
   flex: 1;
   padding: 10px 12px;
