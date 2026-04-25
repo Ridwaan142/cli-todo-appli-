@@ -1,3 +1,16 @@
+//search code
+function searchTasks(keyword) {
+  const lowerKeyword = keyword.toLowerCase();
+  return tasks.filter(task =>
+    task.description.toLowerCase().includes(lowerKeyword)
+  );
+}
+
+// Listen to search input
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  const filtered = searchTasks(e.target.value);
+  renderTasks(filtered); // re-render with filtered list
+});
 // Simple Todo list with add/delete + localStorage persistence
 const input = document.getElementById("todo-input");
 const addBtn = document.getElementById("add-btn");
